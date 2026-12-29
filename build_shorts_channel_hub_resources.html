@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Shorts — Channel Hub & Resources</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .accent-glow { box-shadow: 0 0 40px -12px rgba(255, 210, 63, 0.35); }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-[#0e0f12] text-[#f4f5f7] min-h-screen antialiased selection:bg-[#ffd23f] selection:text-[#0e0f12]">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0e0f12]/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-white hover:opacity-90 transition">
+        <span class="w-8 h-8 rounded-lg bg-[#ffd23f] text-[#0e0f12] flex items-center justify-center font-extrabold text-sm">3D</span>
+        <span id="navChannelName" class="text-base sm:text-lg truncate">Built From Why</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#videos" class="hover:text-white transition">Videos</a>
+        <a href="#resources" class="hover:text-white transition">Resources</a>
+        <a href="#about" class="hover:text-white transition">About</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="openSettingsBtn" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs sm:text-sm font-medium text-zinc-300 hover:text-white hover:border-white/30 transition flex items-center gap-1.5">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Customize</span>
+        </button>
+        <a id="navYoutubeBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-[#ffd23f] text-[#0e0f12] text-xs sm:text-sm font-bold hover:brightness-105 transition flex items-center gap-1.5">
+          <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+          <span>YouTube</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-5 pb-24">
+
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24 flex flex-col items-start gap-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-[#ffd23f]">
+        <span class="w-2 h-2 rounded-full bg-[#ffd23f]"></span>
+        <span>3D Cutaway Explainers · Under 60 Seconds</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl">
+        Everyday machines, rebuilt <span class="text-[#ffd23f]">one mistake</span> at a time.
+      </h1>
+
+      <p id="heroBio" class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
+        Hi, I'm Built From Why. I like taking everyday things apart in my head and rebuilding them from scratch—one mistake at a time. In every Short, we start with the simplest possible version, watch what goes wrong, and add the exact part that fixes it—all in 3D cutaways.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a id="heroChannelLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="accent-glow px-5 py-3 rounded-xl bg-[#ffd23f] text-[#0e0f12] font-bold text-sm hover:brightness-105 transition flex items-center gap-2">
+          <i data-lucide="youtube" class="w-4 h-4"></i>
+          <span>Visit YouTube Channel</span>
+        </a>
+        <a href="#resources" class="px-5 py-3 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Browse Fact Sources</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos" class="py-10 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Videos &amp; Builds</h2>
+          <p class="text-sm text-zinc-400 mt-1">Click any build to see the problem-to-part chain and sources.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap" id="videoFilters">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ffd23f] text-[#0e0f12] transition">All</button>
+          <button data-filter="live" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Published</button>
+          <button data-filter="next" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition">Up Next</button>
+        </div>
+      </div>
+
+      <div id="videoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Verified Resources Section -->
+    <section id="resources" class="py-14 border-t border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Resources &amp; Sources</h2>
+          <p class="text-sm text-zinc-400 mt-1">Every Short is backed by engineering bodies, national labs, and educators.</p>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="resourceSearch" type="text" placeholder="Search sources..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#ffd23f]/60" />
+        </div>
+      </div>
+
+      <div id="resourceList" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- About / Suggest a Build -->
+    <section id="about" class="py-14 border-t border-white/10">
+      <div class="rounded-2xl bg-gradient-to-br from-[#17191f] to-[#111318] border border-white/10 p-6 sm:p-10 flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
+        <div class="max-w-xl">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight">Have an everyday object you want rebuilt?</h2>
+          <p class="text-sm sm:text-base text-zinc-400 mt-2 leading-relaxed">
+            Stick around if you've ever looked at something in your pocket and wondered how it actually works. Suggest the next cutaway build in the comments on YouTube, or edit this page's channel name and links anytime using Customize.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a id="footerChannelBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#ffd23f] text-[#0e0f12] text-sm font-bold hover:brightness-105 transition">
+            Subscribe on YouTube
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <span id="footerCopy">© 2026 Built From Why</span>
+      <span>Built with verified sources · 3D Shorts Hub</span>
+    </footer>
+  </main>
+
+  <!-- Video Detail Modal -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-[#16181d] border border-white/15 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#ffd23f]/15 text-[#ffd23f] mb-2"></span>
+          <h3 id="modalTitle" class="text-xl font-bold leading-snug"></h3>
+        </div>
+        <button id="closeVideoModal" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="modalSummary" class="text-sm text-zinc-300 mt-3 leading-relaxed"></p>
+
+      <div class="mt-5 space-y-2.5">
+        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Problem → Fix Chain</div>
+        <div id="modalSteps" class="space-y-2"></div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-2.5">
+        <a id="modalWatchBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-[#ffd23f] text-[#0e0f12] text-sm font-bold hover:brightness-105 transition flex items-center gap-2">
+          <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+          <span>Watch on YouTube</span>
+        </a>
+        <button id="copyScriptBtn" class="px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm font-medium text-white hover:bg-white/10 transition flex items-center gap-2">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Script</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Channel Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#16181d] border border-white/15 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Customize Channel Info</h3>
+        <button id="closeSettingsBtn" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="settingsForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Channel Name</label>
+          <input id="inputChannelName" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ffd23f]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">YouTube Channel URL</label>
+          <input id="inputChannelUrl" type="url" placeholder="https://youtube.com/@yourhandle" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ffd23f]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">Battery Short URL</label>
+          <input id="inputBatteryUrl" type="url" placeholder="https://youtube.com/shorts/..." class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ffd23f]" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1">About Bio</label>
+          <textarea id="inputBio" rows="3" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-[#ffd23f]"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="resetSettingsBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium text-zinc-400 hover:text-white transition">Reset</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-[#ffd23f] text-[#0e0f12] text-sm font-bold hover:brightness-105 transition">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-[#ffd23f] text-[#0e0f12] text-xs font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const STORAGE_KEY = 'build_shorts_hub_v1';
+
+    const DEFAULT_CONFIG = {
+      channelName: 'Built From Why',
+      channelUrl: 'https://www.youtube.com',
+      batteryUrl: 'https://www.youtube.com',
+      bio: "Hi, I'm Built From Why. I like taking everyday things apart in my head and rebuilding them from scratch—one mistake at a time. In every Short, we start with the simplest possible version, watch what goes wrong, and add the exact part that fixes it—all in 3D cutaways."
+    };
+
+    const VIDEOS = [
+      {
+        id: 'phone-battery',
+        status: 'live',
+        badge: 'Published · 32s',
+        title: 'How a Simple Spark Becomes a Safe Phone Battery',
+        duration: '0:32',
+        summary: 'Starting from two bare plates and a wire inside a cutaway pouch cell, we solve stalled charge, short-circuit heat, and unstable metal spikes to build a rechargeable smartphone battery.',
+        script: "If you link two plates with a wire, you have a basic cell. But charge can't balance inside, so power stops fast. So you add liquid electrolyte to ferry charged atoms across. But if both plates touch, they overheat and short out. So you add a separator that blocks contact, letting atoms through. But pure reactive metal gets unstable when you recharge. So you add layered graphite to hold those atoms safely. Congratulations, you've built a lithium-ion battery.",
+        steps: [
+          { problem: "Charge can't balance inside, so power stops fast.", fix: 'Liquid electrolyte ferries lithium ions between plates.' },
+          { problem: 'If both plates touch, they overheat and short out.', fix: 'Porous separator blocks contact while letting ions pass.' },
+          { problem: 'Pure reactive metal gets unstable on recharge.', fix: 'Layered graphite holds lithium ions safely across cycles.' }
+        ]
+      },
+      {
+        id: 'electric-motor',
+        status: 'next',
+        badge: 'Up Next · 30s',
+        title: 'How a Loop of Wire Becomes an Electric Motor',
+        duration: '0:30',
+        summary: 'Planned next episode: hang a wire loop beside a magnet and solve why it stops spinning after half a turn.',
+        script: 'If you hang a loop of wire beside a magnet, it gives one small kick.',
+        steps: [
+          { problem: 'One kick stops after half a turn.', fix: 'Flip current direction each half-turn (commutator).' }
+        ]
+      },
+      {
+        id: 'elevator',
+        status: 'next',
+        badge: 'Planned · 30s',
+        title: 'How a Rope and Box Become a Safe Elevator',
+        duration: '0:30',
+        summary: 'Planned cutaway build covering the counterweight, emergency rail brake, and interlocking shaft doors.',
+        script: 'If you tie a box to a rope, you have a way up.',
+        steps: [
+          { problem: 'Lifting heavy loads takes too much power.', fix: 'Counterweight balances the rising cab.' },
+          { problem: 'A snapped rope causes a free fall.', fix: 'Centrifugal brake locks onto the steel rails.' },
+          { problem: 'Open shafts are dangerous drops.', fix: 'Doors unlock only when the cab is aligned.' }
+        ]
+      }
+    ];
+
+    const RESOURCES = [
+      {
+        title: 'DOE Explains… Batteries',
+        org: 'U.S. Department of Energy',
+        topic: 'Phone Battery',
+        url: 'https://www.energy.gov/science/doe-explainsbatteries',
+        note: 'Explains how electrons travel through the external circuit while ions balance charge inside through the electrolyte.'
+      },
+      {
+        title: 'Science 101: Batteries',
+        org: 'Argonne National Laboratory',
+        topic: 'Phone Battery',
+        url: 'https://www.anl.gov/science-101/batteries',
+        note: 'Covers the four core lithium-ion cell parts: cathode, graphite anode, separator, and liquid electrolyte.'
+      },
+      {
+        title: 'How Does a Lithium-Ion Battery Work?',
+        org: "Let's Talk Science",
+        topic: 'Phone Battery',
+        url: 'https://letstalkscience.ca/educational-resources/stem-explained/how-does-a-lithium-ion-battery-work',
+        note: 'Details why reactive pure lithium metal is replaced by stable layered intercalation hosts and why separators prevent short-circuit fires.'
+      }
+    ];
+
+    let config = { ...DEFAULT_CONFIG };
+    let activeFilter = 'all';
+    let currentScript = '';
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) config = { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+    } catch {}
+
+    const showToast = (msg) => {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add('opacity-0'), 2200);
+    };
+
+    const applyConfig = () => {
+      document.title = `${config.channelName} — 3D Shorts & Resources`;
+      document.getElementById('navChannelName').textContent = config.channelName;
+      document.getElementById('heroBio').textContent = config.bio;
+      document.getElementById('footerCopy').textContent = `© 2026 ${config.channelName}`;
+      ['navYoutubeBtn', 'heroChannelLink', 'footerChannelBtn'].forEach((id) => {
+        document.getElementById(id).href = config.channelUrl || 'https://www.youtube.com';
+      });
+    };
+
+    const renderVideos = () => {
+      const grid = document.getElementById('videoGrid');
+      const items = VIDEOS.filter((v) => activeFilter === 'all' || v.status === activeFilter);
+      grid.innerHTML = items.map((v) => `
+        <article class="group rounded-2xl bg-[#15171c] border border-white/10 hover:border-[#ffd23f]/50 transition p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${v.status === 'live' ? 'bg-[#ffd23f]/15 text-[#ffd23f]' : 'bg-white/5 text-zinc-400'}">${v.badge}</span>
+              <span class="text-xs text-zinc-500 font-mono">${v.duration}</span>
+            </div>
+            <h3 class="text-lg font-bold leading-snug group-hover:text-[#ffd23f] transition">${v.title}</h3>
+            <p class="text-sm text-zinc-400 mt-2 leading-relaxed">${v.summary}</p>
+          </div>
+          <div class="flex items-center gap-2 pt-2">
+            <button data-open-video="${v.id}" class="flex-1 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold text-white transition">
+              View Breakdown
+            </button>
+            ${v.status === 'live' ? `<a href="${config.batteryUrl || config.channelUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-[#ffd23f] text-[#0e0f12] text-xs font-bold hover:brightness-105 transition">Watch</a>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-video]').forEach((btn) => {
+        btn.addEventListener('click', () => openVideoModal(btn.dataset.openVideo));
+      });
+    };
+
+    const renderResources = (query = '') => {
+      const list = document.getElementById('resourceList');
+      const q = query.trim().toLowerCase();
+      const filtered = RESOURCES.filter((r) =>
+        !q || r.title.toLowerCase().includes(q) || r.org.toLowerCase().includes(q) || r.note.toLowerCase().includes(q) || r.topic.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="col-span-full text-sm text-zinc-500 py-8 text-center">No matching sources found.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((r) => `
+        <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="group rounded-2xl bg-[#15171c] border border-white/10 hover:border-[#ffd23f]/50 transition p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-semibold text-[#ffd23f] uppercase tracking-wider">${r.topic}</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-zinc-500 group-hover:text-[#ffd23f] transition"></i>
+            </div>
+            <h3 class="font-bold text-base leading-snug group-hover:text-white transition">${r.title}</h3>
+            <div class="text-xs text-zinc-500 mt-1">${r.org}</div>
+            <p class="text-xs text-zinc-400 mt-3 leading-relaxed">${r.note}</p>
+          </div>
+          <span class="text-xs font-medium text-zinc-300 group-hover:text-[#ffd23f] transition pt-2">Open source →</span>
+        </a>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    };
+
+    const openVideoModal = (id) => {
+      const v = VIDEOS.find((x) => x.id === id);
+      if (!v) return;
+      currentScript = v.script;
+      document.getElementById('modalBadge').textContent = v.badge;
+      document.getElementById('modalTitle').textContent = v.title;
+      document.getElementById('modalSummary').textContent = v.summary;
+      document.getElementById('modalWatchBtn').href = v.id === 'phone-battery' ? (config.batteryUrl || config.channelUrl) : config.channelUrl;
+      document.getElementById('modalSteps').innerHTML = v.steps.map((s, idx) => `
+        <div class="rounded-xl bg-white/5 border border-white/10 p-3 text-xs leading-relaxed">
+          <div class="text-zinc-400"><span class="text-red-400 font-semibold">${idx + 1}. Problem:</span> ${s.problem}</div>
+          <div class="text-zinc-200 mt-1"><span class="text-[#ffd23f] font-semibold">Fix:</span> ${s.fix}</div>
+        </div>
+      `).join('');
+      const modal = document.getElementById('videoModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    const closeVideoModal = () => {
+      const modal = document.getElementById('videoModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+    document.getElementById('videoModal').addEventListener('click', (e) => { if (e.target.id === 'videoModal') closeVideoModal(); });
+
+    document.getElementById('copyScriptBtn').addEventListener('click', () => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(currentScript).then(() => showToast('Script copied!')).catch(() => fallbackCopy(currentScript));
+      } else {
+        fallbackCopy(currentScript);
+      }
+    });
+
+    const fallbackCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Script copied!'); } catch {}
+      document.body.removeChild(ta);
+    };
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#ffd23f] text-[#0e0f12] transition'
+            : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-zinc-300 border border-white/10 hover:bg-white/10 transition';
+        });
+        renderVideos();
+      });
+    });
+
+    document.getElementById('resourceSearch').addEventListener('input', (e) => renderResources(e.target.value));
+
+    const openSettings = () => {
+      document.getElementById('inputChannelName').value = config.channelName;
+      document.getElementById('inputChannelUrl').value = config.channelUrl;
+      document.getElementById('inputBatteryUrl').value = config.batteryUrl;
+      document.getElementById('inputBio').value = config.bio;
+      const m = document.getElementById('settingsModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+    const closeSettings = () => {
+      const m = document.getElementById('settingsModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+    document.getElementById('openSettingsBtn').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('settingsModal').addEventListener('click', (e) => { if (e.target.id === 'settingsModal') closeSettings(); });
+
+    document.getElementById('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      config = {
+        channelName: document.getElementById('inputChannelName').value.trim() || DEFAULT_CONFIG.channelName,
+        channelUrl: document.getElementById('inputChannelUrl').value.trim() || DEFAULT_CONFIG.channelUrl,
+        batteryUrl: document.getElementById('inputBatteryUrl').value.trim() || DEFAULT_CONFIG.batteryUrl,
+        bio: document.getElementById('inputBio').value.trim() || DEFAULT_CONFIG.bio
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch {}
+      applyConfig();
+      renderVideos();
+      closeSettings();
+      showToast('Channel details updated!');
+    });
+
+    document.getElementById('resetSettingsBtn').addEventListener('click', () => {
+      config = { ...DEFAULT_CONFIG };
+      try { localStorage.removeItem(STORAGE_KEY); } catch {}
+      applyConfig();
+      renderVideos();
+      closeSettings();
+      showToast('Reset to defaults.');
+    });
+
+    applyConfig();
+    renderVideos();
+    renderResources();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
